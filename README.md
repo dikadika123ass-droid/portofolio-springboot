@@ -46,7 +46,7 @@ Karena data disimpan di memori, data kembali ke awal setiap aplikasi dijalankan 
 
 | Bagian | Sumber |
 |---|---|
-| Tampilan halaman (`index.html` dan `style.css`) | Dibantu Claude (Anthropic) |
+| Tampilan halaman (`index.html` dan `style.css`) | Dibantu Claude (Anthropic) dan ChatGPT |
 | Penyesuaian endpoint (`ApiController`), model, validasi, dan README ini | Dibantu Claude (Anthropic) |
 | Spring Boot, Thymeleaf, dan Bootstrap 5.3.3 | Sumber terbuka (Maven Central dan CDN jsDelivr) |
 | Font Young Serif dan Karla | Google Fonts (SIL Open Font License) |
