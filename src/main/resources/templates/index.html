@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Dika Prasetyawan</title>
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Young+Serif&display=swap"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Bentuk daun yang dipakai ulang oleh ranting di hero -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <path id="leaf" d="M0 0C14-17 46-17 64 0C46 17 14 17 0 0Z"/>
+    </defs>
+</svg>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#home">dika<span>.</span></a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-label="Buka menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+                <li class="nav-item"><a class="nav-link" href="#education">Pendidikan</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Keahlian</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projects">Proyek</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero-section">
+
+    <!-- Ranting dan daun yang bergoyang pelan -->
+    <svg class="branch branch-top" viewBox="0 0 320 320" aria-hidden="true">
+        <g class="sway">
+            <path d="M310 10C250 60 200 130 120 210" fill="none" stroke="#6F8A5A" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#4A6141">
+                <use href="#leaf" transform="translate(275 42) rotate(185) scale(.9)"/>
+                <use href="#leaf" transform="translate(275 42) rotate(78) scale(.8)"/>
+                <use href="#leaf" transform="translate(240 79) rotate(190) scale(1)"/>
+                <use href="#leaf" transform="translate(240 79) rotate(72) scale(.9)"/>
+            </g>
+            <g fill="#5C7A4C">
+                <use href="#leaf" transform="translate(204 119) rotate(182) scale(1.05)"/>
+                <use href="#leaf" transform="translate(204 119) rotate(80) scale(.95)"/>
+                <use href="#leaf" transform="translate(165 163) rotate(188) scale(.9)"/>
+                <use href="#leaf" transform="translate(165 163) rotate(70) scale(.85)"/>
+                <use href="#leaf" transform="translate(120 210) rotate(130) scale(.8)"/>
+            </g>
+        </g>
+    </svg>
+
+    <svg class="branch branch-bottom" viewBox="0 0 320 320" aria-hidden="true">
+        <g class="sway sway-slow">
+            <path d="M310 10C250 60 200 130 120 210" fill="none" stroke="#6F8A5A" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#4A6141">
+                <use href="#leaf" transform="translate(275 42) rotate(185) scale(.9)"/>
+                <use href="#leaf" transform="translate(275 42) rotate(78) scale(.8)"/>
+                <use href="#leaf" transform="translate(240 79) rotate(190)"/>
+                <use href="#leaf" transform="translate(240 79) rotate(72) scale(.9)"/>
+                <use href="#leaf" transform="translate(204 119) rotate(182) scale(1.05)"/>
+                <use href="#leaf" transform="translate(204 119) rotate(80) scale(.95)"/>
+                <use href="#leaf" transform="translate(165 163) rotate(70) scale(.85)"/>
+            </g>
+        </g>
+    </svg>
+
+    <span class="drift d1" aria-hidden="true"></span>
+    <span class="drift d2" aria-hidden="true"></span>
+    <span class="drift d3" aria-hidden="true"></span>
+    <span class="drift d4" aria-hidden="true"></span>
+    <span class="drift d5" aria-hidden="true"></span>
+
+    <div class="container hero-inner">
+        <div class="row align-items-center g-4 g-lg-5">
+
+            <div class="col-lg-7">
+                <h1>
+                    Halo, saya <span th:text="${profile.name}"></span>.
+                </h1>
+
+                <h2>Software Engineering Student</h2>
+
+                <p class="hero-description"
+                   th:text="${profile.description}"></p>
+
+                <div class="d-flex gap-3 flex-wrap mt-4">
+                    <a href="#projects" class="btn btn-main">
+                        Lihat Proyek
+                    </a>
+                    <a href="#contact" class="btn btn-outline-custom">
+                        Hubungi Saya
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5 d-flex justify-content-center">
+                <figure class="polaroid">
+                    <span class="tape" aria-hidden="true"></span>
+                    <img th:src="@{/images/profile.jpeg}"
+                         alt="Foto Dika Prasetyawan"
+                         class="profile-image">
+                    <figcaption>Creative mind. Continuous learner.</figcaption>
+                    <div class="stamp" aria-hidden="true">
+                        <span>Portofolio</span>
+                        <b>2026</b>
+                    </div>
+                </figure>
+            </div>
+
+        </div>
+    </div>
+
+    <svg class="wave wave-to-paper" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0 44C200 88 420 0 720 40C1010 78 1230 10 1440 48V80H0Z"/>
+    </svg>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-padding">
+    <div class="container">
+        <h2 class="section-title">Tentang Saya</h2>
+
+        <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-lg-6 about-text">
+                <p>
+                    Saya merupakan mahasiswa Program Studi D4 Teknologi
+                    Rekayasa Perangkat Lunak di Politeknik Kelapa Sawit
+                    Citra Widya Edukasi.
+                </p>
+
+                <p>
+                    Saya memiliki ketertarikan dalam pengembangan perangkat
+                    lunak, desain UI/UX, public speaking, serta kewirausahaan.
+                    Saya senang mempelajari hal baru dan mengembangkan
+                    kemampuan melalui proyek maupun kegiatan organisasi.
+                </p>
+            </div>
+
+            <div class="col-lg-6">
+                <dl class="index-card">
+                    <div class="index-row">
+                        <dt>NIM</dt>
+                        <dd th:text="${profile.nim}"></dd>
+                    </div>
+                    <div class="index-row">
+                        <dt>Program Studi</dt>
+                        <dd th:text="${profile.programStudi}"></dd>
+                    </div>
+                    <div class="index-row">
+                        <dt>Institusi</dt>
+                        <dd th:text="${profile.institusi}"></dd>
+                    </div>
+                    <div class="index-row">
+                        <dt>Email</dt>
+                        <dd th:text="${profile.email}"></dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section-padding section-soft">
+    <div class="container">
+        <h2 class="section-title">Riwayat Pendidikan</h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <span>2025 — Sekarang</span>
+                <h5>Politeknik Kelapa Sawit Citra Widya Edukasi</h5>
+                <p>D4 Teknologi Rekayasa Perangkat Lunak</p>
+            </div>
+
+            <div class="timeline-item">
+                <span>2022 — 2025</span>
+                <h5>SMKS Cendikia Bangsa</h5>
+                <p>Teknik Komputer dan Jaringan</p>
+            </div>
+
+            <div class="timeline-item">
+                <span>2019 — 2022</span>
+                <h5>SMP Negeri 4 Kualuh Hul</h5>
+                <p>Pendidikan Menengah Pertama</p>
+            </div>
+
+            <div class="timeline-item">
+                <span>2013 — 2019</span>
+                <h5>SD Negeri 112288 Sukaramai </h5>
+                <p>Pendidikan Dasar</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section-padding">
+    <div class="container">
+        <h2 class="section-title">Keahlian</h2>
+
+        <div class="row g-3">
+            <div class="col-md-6"
+                 th:each="skill : ${skills}">
+                <div class="skill-card"
+                     th:style="'--level:' + (${skill.level == 'Mahir'} ? '92' : (${skill.level == 'Menengah'} ? '68' : '46')) + '%'">
+                    <div class="d-flex justify-content-between align-items-baseline gap-3">
+                        <h5 th:text="${skill.name}"></h5>
+                        <span th:text="${skill.level}"></span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <svg class="wave wave-to-walnut" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0 50C240 6 470 84 740 44C1000 6 1220 74 1440 36V80H0Z"/>
+    </svg>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section-padding section-dark">
+    <div class="container">
+        <h2 class="section-title">Proyek Saya</h2>
+
+        <div class="row g-4">
+            <div class="col-lg-4"
+                 th:each="project : ${projects}">
+                <article class="project-card">
+                    <h4 th:text="${project.judul}"></h4>
+
+                    <p th:text="${project.deskripsi}"></p>
+
+                    <div class="technology-list">
+                        <span th:each="tech : ${#strings.arraySplit(project.teknologi, ',')}"
+                              th:text="${#strings.trim(tech)}">
+                        </span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <svg class="wave wave-to-paper" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0 40C220 80 480 4 760 46C1020 84 1240 14 1440 52V80H0Z"/>
+    </svg>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-padding">
+    <div class="container">
+        <h2 class="section-title">Mari Terhubung</h2>
+
+        <div class="row g-4 g-lg-5">
+            <div class="col-lg-5">
+                <p>
+                    Punya pertanyaan, ide, atau kesempatan kolaborasi?
+                    Silakan kirimkan pesan melalui formulir ini.
+                </p>
+
+                <p><strong>Email:</strong>
+                    <span th:text="${profile.email}"></span>
+                </p>
+
+                <p><strong>GitHub:</strong>
+                    <a th:href="${profile.github}"
+                       target="_blank" rel="noopener">Kunjungi GitHub</a>
+                </p>
+
+                <p><strong>LinkedIn:</strong>
+                    <a th:href="${profile.linkedin}"
+                       target="_blank" rel="noopener">Kunjungi LinkedIn</a>
+                </p>
+
+                <p><strong>Instagram:</strong>
+                    <a th:href="${profile.instagram}"
+                       target="_blank" rel="noopener">Kunjungi Instagram</a>
+                </p>
+            </div>
+
+            <div class="col-lg-7">
+                <form id="contactForm" class="letter">
+                    <input class="form-control mb-3"
+                           type="text" id="name"
+                           placeholder="Nama lengkap" required>
+
+                    <input class="form-control mb-3"
+                           type="email" id="email"
+                           placeholder="Alamat email" required>
+
+                    <textarea class="form-control mb-3"
+                              id="message" rows="5"
+                              placeholder="Tulis pesan..."
+                              required></textarea>
+
+                    <button type="submit" class="btn btn-main">
+                        Kirim Pesan
+                    </button>
+
+                    <p id="contactStatus" class="mt-3 mb-0"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <svg class="wave wave-to-moss" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0 46C260 4 500 82 760 42C1010 4 1230 72 1440 34V80H0Z"/>
+    </svg>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container text-center">
+        <p>© 2026 Dika Prasetyawan. Built with Spring Boot.</p>
+    </div>
+</footer>
+
+<script>
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const data = {
+            nama: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            pesan: document.getElementById("message").value
+        };
+
+        const status = document.getElementById("contactStatus");
+
+        try {
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                status.textContent = "Pesan berhasil dikirim!";
+                status.className = "mt-3 mb-0 status-ok";
+                contactForm.reset();
+            } else {
+                status.textContent = "Pesan gagal dikirim. Periksa kembali data.";
+                status.className = "mt-3 mb-0 status-error";
+            }
+        } catch (error) {
+            status.textContent = "Tidak dapat terhubung ke server.";
+            status.className = "mt-3 mb-0 status-error";
+        }
+    });
+
+    // Bar keahlian terisi saat terlihat di layar
+    const skillCards = document.querySelectorAll(".skill-card");
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("in");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.4 });
+        skillCards.forEach((card) => observer.observe(card));
+    } else {
+        skillCards.forEach((card) => card.classList.add("in"));
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>
